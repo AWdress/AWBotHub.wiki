@@ -2,7 +2,7 @@
 
 AWBotHub 是一个通过网页管理 Telegram Bot、用户账号和插件的系统。这里从安装开始，说明每一步在哪里操作、应该填什么，以及出错后怎么查。
 
-> 本手册说明当前正式版的安装与使用。截图使用演示数据，示例插件需另行安装；每个版本的功能和修复见[更新日志](https://github.com/AWdress/AWBotHub/blob/main/CHANGELOG.md)。
+> 本手册按 **v2.0.4.5** 更新，说明当前正式版的安装与使用。截图使用演示数据，示例插件需另行安装；每个版本的功能和修复见[更新日志](https://github.com/AWdress/AWBotHub/blob/main/CHANGELOG.md)。
 
 系统通过 Docker 镜像安装，安装文件和版本信息见 [项目主页](https://github.com/AWdress/AWBotHub)。
 
@@ -25,8 +25,10 @@ AI、CookieCloud、浏览器仿真和开放 API 都是按需使用的功能。�
 
 - **快捷打开：** 顶部“快捷打开”可以搜索插件和设置，电脑可按 `Ctrl + K` / `⌘ + K`。操作见[首次使用](https://github.com/AWdress/AWBotHub/wiki/First-Run)。
 - **首页和插件可整理：** 首页右下角菜单可调整卡片位置、大小和显示；插件可设为常用、分组或切换紧凑列表。主题、背景和这些界面偏好保存在系统中，换浏览器、无痕窗口或手机登录后也能恢复；手机与电脑共用一套仪表盘布局。见[首次使用](https://github.com/AWdress/AWBotHub/wiki/First-Run)和[插件使用](https://github.com/AWdress/AWBotHub/wiki/Plugins)。
+- **插件分身：** 为同一插件创建多个命名分身，分别配置、启停和选择账号、通知渠道，共用插件版本更新。见[插件分身](https://github.com/AWdress/AWBotHub/wiki/Plugins#为同一插件创建分身)。
+- **插件独立功能页：** 支持此能力的插件和分身各有一个完整界面入口，内部功能在自己的页面中切换；侧栏入口和仪表盘插件卡片默认隐藏，在「插件功能」目录或「设置仪表板」中自行开启。见[插件功能页](https://github.com/AWdress/AWBotHub/wiki/Plugins#打开插件独立功能页)。
 - **系统助手：** 可排查日志、执行已注册的插件操作，准备配置或插件源码修改；修改需要管理员确认，敏感值不向助手开放。电脑端可切换三套人物，气泡最多显示 3 条未读通知摘要；手机端从顶部打开助手与通知中心，不显示悬浮人物。助手设置集中在「系统设置 → 系统助手」，支持 Telegram 和企业微信配对使用，见[系统助手完整教程](https://github.com/AWdress/AWBotHub/wiki/System-Assistant)。
-- **透明主题：** 可使用背景图片与毛玻璃界面；「背景遮罩」默认关闭，背景太亮、文字不易阅读时再开启。具体入口见[界面外观](https://github.com/AWdress/AWBotHub/wiki/First-Run#主题与界面偏好)。
+- **透明主题：** 从顶部管理员菜单进入“主题 → 定制主题”，可选通透、均衡和柔和三套玻璃预设，完整调整背景、玻璃材质、颜色、圆角和动效；背景遮罩深度与背景模糊独立调节，保存后同步到其他设备。具体操作见[界面外观](https://github.com/AWdress/AWBotHub/wiki/First-Run#主题与界面偏好)。
 - **企业微信文件回传：** 适配的插件可把生成的 Excel、CSV 等文件回复给原发送成员。见[账号与通知](https://github.com/AWdress/AWBotHub/wiki/Accounts-and-Notifications)和[插件开发](https://github.com/AWdress/AWBotHub/wiki/Plugin-Development)。
 - **系统授权：** 长期授权绑定单个安装，填写激活码后可安装和使用更多插件。未授权时可在插件市场安装五个内置插件，见[使用步骤](https://github.com/AWdress/AWBotHub/wiki/%E7%B3%BB%E7%BB%9F%E6%8E%88%E6%9D%83)。
 - **忘记密码：** 不用重装或删配置，按[密码重置步骤](https://github.com/AWdress/AWBotHub/wiki/Troubleshooting#3-管理员无法登录或忘记密码)处理。

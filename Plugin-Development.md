@@ -134,7 +134,10 @@ async def teardown(ctx):
 - `host.getConfig()`、`host.saveConfig()`：读写配置。
 - `host.revealSecret(field)`：管理员主动查看某个已声明的敏感字段；不要在页面初始化时批量读取真实值。
 - `host.callApi()`：调用当前插件的管理员内部接口。
-- `host.ui.CronInput`：使用系统统一 Cron 编辑器。
+- `host.ui`：使用系统统一的表单、Cron 编辑器、分页表格、空白/加载/错误状态和弹窗。
+- `host.confirm()`、`host.dialog`：打开当前插件界面所属的确认框或自定义对话框，不必另写一套弹窗行为。
+
+这些能力在 Vue 配置页与独立功能页都可使用，示例见[插件界面工具箱](https://github.com/AWdress/AWBotHub/blob/main/docs/PLUGIN_UI_SDK.md)。
 
 内部接口用 `ctx.on_api()` 注册，只对管理员配置操作开放；不要为配置页随意注册公开 Webhook。Vue 的前端依赖由作者构建，系统启用插件时不会帮你运行 `npm install` 或编译前端。
 
@@ -191,9 +194,9 @@ ctx.schedule_cron("daily", daily, hour=9, minute=0)
 
 ### CloakBrowser 依赖与资源释放
 
-系统镜像已包含 CloakBrowser 组件和配套内核，插件优先使用 `ctx.browser`。直接调用 CloakBrowser `launch*` 接口的插件仍须在元数据中声明 `cloakbrowser` 依赖，版本范围应包含镜像内置的 `0.5.12`；需要 GeoIP 功能时声明 `cloakbrowser[geoip]`。系统会复用兼容的内置组件与依赖，不另装一套浏览器。
+系统镜像已包含 CloakBrowser 组件和配套内核，插件优先使用 `ctx.browser`。直接调用 CloakBrowser `launch*` 接口的插件仍须在元数据中声明 `cloakbrowser` 依赖，版本范围应包含镜像内置的 `0.7.3`；需要 GeoIP 功能时声明 `cloakbrowser[geoip]`。系统会复用兼容的内置组件与依赖，不另装一套浏览器。
 
-AMD64 与 ARM64 镜像均包含 Stable、Preview 两个通道。AMD64 对应 `156.0.8078.47.1`、`156.0.8078.47.3`，ARM64 对应 `155.0.8059.39.2`、`156.0.8078.47.1`。直接调用 SDK 时可通过 `release_channel` 选择通道；指定 `browser_version` 时也必须是当前架构已包含的版本。请求不存在的通道或版本会报错，不会临时下载替代内核。具体版本见 [Cookie 与浏览器](https://github.com/AWdress/AWBotHub/wiki/Cookies-and-Browser)。
+Linux AMD64 与 ARM64 镜像均包含 Stable `158.0.8127.36.1`、Preview `158.0.8127.36.2` 两个通道；Windows x64 原生运行包仅提供 Stable `158.0.8127.36.1`。直接调用 SDK 时可通过 `release_channel` 选择通道；指定 `browser_version` 时也必须是当前平台已包含的版本。请求不存在的通道或版本会报错，不会临时下载替代内核。具体版本见 [Cookie 与浏览器](https://github.com/AWdress/AWBotHub/wiki/Cookies-and-Browser)。
 
 不需要填写 CloakBrowser Key，也不要传入 `license_key`、设置自定义浏览器路径或在插件中运行安装、更新命令。组件与内核随系统镜像更新。GeoIP 数据库及插件自己的其他资源，仍可能需要按实际功能准备。
 
