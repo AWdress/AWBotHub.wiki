@@ -2,7 +2,7 @@
 
 AWBotHub 是一个通过网页管理 Telegram Bot、用户账号和插件的系统。这里从安装开始，说明每一步在哪里操作、应该填什么，以及出错后怎么查。
 
-> 本手册按 **v2.0.4.5** 更新，说明当前正式版的安装与使用。截图使用演示数据，示例插件需另行安装；每个版本的功能和修复见[更新日志](https://github.com/AWdress/AWBotHub/blob/main/CHANGELOG.md)。
+> 本手册按 **v2.0.4.6** 更新，说明当前正式版的安装与使用。截图使用演示数据，示例插件需另行安装；每个版本的功能和修复见[更新日志](https://github.com/AWdress/AWBotHub/blob/main/CHANGELOG.md)。
 
 系统通过 Docker 镜像安装，安装文件和版本信息见 [项目主页](https://github.com/AWdress/AWBotHub)。
 
